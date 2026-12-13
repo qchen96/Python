@@ -1,0 +1,6 @@
+product,category,price,quantity,revenue
+Wireless Mouse,Electronics,24.99,120,2998.7999999999997
+Desk Lamp,Home,18.5,75,1387.5
+USB-C Cable,Electronics,9.99,300,2997.0
+Notebook,Office,3.25,500,1625.0
+Standing Desk,Home,249.0,20,4980.0

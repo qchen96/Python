@@ -1,0 +1,13 @@
+Name,Average,Grade
+Adam lee,75.0,C
+Adin Smith,74.0,C
+Bob Dilan,59.0,F
+Cherry Chan,90.0,A
+David Freeman,88.0,B
+Emily Chenworth,61.0,D
+Frank Shamita,53.0,F
+Gabby May,94.0,A
+Henry Hang,96.0,A
+Iba Cheiez,89.0,B
+Jason Yu,100.0,A
+Jessie Chen,100.0,A

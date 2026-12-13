@@ -1,0 +1,13 @@
+student,major,exam1,exam2,project,attendance
+Ava,CS,88,92,95,0.95
+Ben,IS,72,,80,0.80
+Chen,CS,95,98,100,1.00
+Dana,Data Science,64,70,75,0.70
+Eli,IS,81,79,,0.90
+Farah,Data Science,90,85,92,0.85
+Gus,CS,55,61,70,0.60
+Hana,IS,77,84,88,0.95
+Ivan,CS,83,,90,0.75
+Jia,Data Science,99,94,97,1.00
+Ben,IS,72,,80,0.80
+Kofi,CS,68,73,82,0.85

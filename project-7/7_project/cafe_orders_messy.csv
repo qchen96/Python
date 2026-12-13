@@ -1,0 +1,64 @@
+order_id,order_date,item,menu_category,price,quantity,payment
+2001,2026-01-03,Cappuccino,Coffee,4.50,2,Cash
+2002,2026-01-04,Americano,Coffee,3.50,2,Mobile
+2003,2026-01-06,Cappuccino,Coffee,4.50,1,Card
+2004,2026-01-07,Bagel,Bakery,$2.95,2,Card
+2005,2026-01-09,Green Tea,Tea,3.25,2,Cash
+2006,2026-01-10,Garden Salad,food,7.50,2,Cash
+2007,2026-01-12,Garden Salad,Food,7.50,3,card
+2008,2026-01-13,Croissant,Bakery,3.95,1,Mobile
+2009,2026-01-15,Bagel,Bakery,,3,Card
+2010,2026-01-16,Garden Salad,Food,7.50,3,Mobile
+2011,2026-01-18,Croissant,Bakery,3.95,2,Cash
+2011,2026-01-18,Croissant,Bakery,3.95,2,Cash
+2012,2026-01-19,Chai Latte,Tea,4.25,2,Cash
+2013,2026-01-21,Chai Latte,Tea,4.25,two,Cash
+2014,2026-01-22,Garden Salad,Food,7.50,1,Card
+2015,2026-01-24,Turkey Sandwich,Food,8.95,3, CASH
+2016,2026-01-25,Americano,Coffee,3.50,1,Card
+2017,2026-01-27,Turkey Sandwich,Food,8.95,3,Cash
+2018,2026-01-28,Blueberry Muffin,Bakery,$3.50,2,Card
+2019,2026-01-30,Chai Latte,Tea,4.25,2,Cash
+2020,2026-01-31,Latte,Coffee,47.50,2,Card
+2021,2026-02-02,Green Tea,Tea,3.25,1,Mobile
+2022,2026-02-03,Turkey Sandwich,Food,8.95,2,Cash
+2023,2026-02-05,Green Tea, Tea,3.25,1,Card
+2024,2026-02-06,Blueberry Muffin,Bakery,3.50,2,Mobile
+2025,2026-02-08,Americano,Coffee,3.50,1,Cash
+2026,2026-02-09,Turkey Sandwich,Food,8.95,1,Cash
+2027,2026-02-11,Green Tea,Tea,3.25,2,mobile 
+2028,2026-02-12,Garden Salad,Food,7.50,2,Cash
+2029,2026-02-14,Garden Salad,Food,7.50,1,Card
+2030,2026-02-15,Latte,Coffee,,1,Card
+2031,2026-02-17,Chai Latte,Tea,4.25,2,Mobile
+2031,2026-02-17,Chai Latte,Tea,4.25,2,Mobile
+2032,2026-02-18,Latte,Coffee,4.75,3,Card
+2033,2026-02-20,Americano,Coffee,3.50,1,Cash
+2034,2026-02-21,Croissant,Bakery,3.95,,Mobile
+2035,2026-02-23,Americano,Coffee,3.50,3,Cash
+2036,2026-02-24,Cappuccino,Coffee,4.50,2,
+2037,2026-02-26,Garden Salad,Food,7.50,1,Card
+2038,2026-02-27,Turkey Sandwich,Food,8.95,3,Card
+2039,2026-03-01,Garden Salad,FOOD,7.50,1,Card
+2040,2026-03-02,Chai Latte,Tea,4.25,1,Cash
+2041,2026-03-04,Americano,Coffee, 3.50 ,3,Cash
+2042,2026-03-05,Turkey Sandwich,Food,8.95,1,Mobile
+2043,2026-03-07,Croissant,Bakery,3.95,1,Mobile
+2044,2026-03-08,Blueberry Muffin,Bakery,3.50,2,Mobile
+2045,2026-03-10,Chai Latte,Tea,4.25,1,Mobile
+2045,2026-03-10,Chai Latte,Tea,4.25,1,Mobile
+2046,2026-03-11,Cappuccino,Coffee,4.50,0,Card
+2047,2026-03-13,Americano,Coffee,3.50,1,Mobile
+2048,2026-03-14,Latte,coffee ,4.75,2,Card
+2049,2026-03-16,Turkey Sandwich,Food,8.95,3,Mobile
+2050,2026-03-17,Croissant,Bakery,3.95,1,Card 
+2051,2026-03-19,Cappuccino,Coffee,4.50,2,Card
+2052,2026-03-20,Turkey Sandwich,Food,N/A,1,Card
+2053,2026-03-22,Turkey Sandwich,Food,8.95,1,Cash
+2054,2026-03-23,Green Tea,Tea,3.25,2,Cash
+2055,2026-03-25,Green Tea,Tea,3.25,2,Mobile
+2056,2026-03-26,Latte,Coffee,4.75,1,Cash
+2057,2026-03-28,Garden Salad,Food,7.50,-1,Card
+2058,2026-03-29,Chai Latte,Tea,4.25,1,Card
+2059,2026-03-31,Croissant,Bakery,3.95,2,Mobile
+2060,2026-04-01,Turkey Sandwich,Food,8.95,2,Card

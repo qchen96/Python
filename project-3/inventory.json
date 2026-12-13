@@ -1,0 +1,27 @@
+[
+  {
+    "type": "Item",
+    "name": "Stainless Steel Spoon",
+    "price": 10.99,
+    "quantity": 100
+  },
+  {
+    "type": "Item",
+    "name": "Stainless Steel Fork",
+    "price": 11.99,
+    "quantity": 90
+  },
+  {
+    "type": "Item",
+    "name": "Waterproof Apron",
+    "price": 8.99,
+    "quantity": 50
+  },
+  {
+    "type": "PerishableItem",
+    "name": "Cheese Cake",
+    "price": 21.99,
+    "quantity": 10,
+    "expiration_date": "2026-10-01"
+  }
+]

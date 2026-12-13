@@ -1,0 +1,21 @@
+CS661 COURSE REPORT
+==============================================
+Student              Quizzes   Average   Grade
+Ada Lovelace               5     90.55       A
+Katherine Johnson          5     97.35       A
+Linus Torvalds             5     74.70       C
+Alan Turing                5     51.75       F
+Grace Hopper               5     90.00       A
+Margaret Hamilton          5     91.15       A
+Guido van Rossum           5     84.55       B
+Barbara Liskov             5     72.00       C
+----------------------------------------------
+Class average: 81.51
+Highest: Katherine Johnson (97.35)
+Lowest:  Alan Turing (51.75)
+----------------------------------------------
+Honor roll:
+  1. Katherine Johnson (97.35)
+  2. Margaret Hamilton (91.15)
+  3. Ada Lovelace (90.55)
+  4. Grace Hopper (90.00)

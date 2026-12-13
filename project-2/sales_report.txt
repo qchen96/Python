@@ -1,0 +1,24 @@
+SALES REPORT
+========================================
+
+Revenue by Product
+----------------------------------------
+Wireless Mouse             $2,998.80
+Desk Lamp                  $1,387.50
+USB-C Cable                $2,997.00
+Notebook                   $1,625.00
+Standing Desk              $4,980.00
+
+Revenue by Category
+----------------------------------------
+Electronics                $5,995.80
+Home                       $6,367.50
+Office                     $1,625.00
+
+Top Selling Product
+----------------------------------------
+Standing Desk: $4,980.00
+
+Top Category
+----------------------------------------
+Home: $6,367.50
