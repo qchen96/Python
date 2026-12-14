@@ -1,0 +1,25 @@
+# web.gitignore - copy this file into a JavaScript / Node.js / web project as .gitignore
+
+# --- dependencies (recreate them with: npm install)
+node_modules/
+
+# --- build output
+dist/
+build/
+.cache/
+
+# --- secrets: never commit these (use .env.example with fake values instead)
+.env
+.env.local
+*.pem
+*.key
+
+# --- logs
+*.log
+npm-debug.log*
+
+# --- editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

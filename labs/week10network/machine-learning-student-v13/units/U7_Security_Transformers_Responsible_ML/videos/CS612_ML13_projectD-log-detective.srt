@@ -1,0 +1,24 @@
+1
+00:00:00,300 --> 00:00:08,483
+Project D, the Log Detective. Can a model find attackers in a web server's log without ever being told who they are?
+
+2
+00:00:09,383 --> 00:00:15,981
+First, one hour of realistic traffic, with eight attackers hidden among four hundred visitors.
+
+3
+00:00:16,881 --> 00:00:24,489
+Each IP address becomes seven numbers. An Isolation Forest scores how easy each one is to isolate.
+
+4
+00:00:25,881 --> 00:00:35,234
+All eight attackers take the first eight places. Twenty-four innocent short visits are flagged too: unusual does not always mean malicious.
+
+5
+00:00:36,134 --> 00:00:40,638
+Each dot is one address; the attackers sit far from the crowd.
+
+6
+00:00:42,134 --> 00:00:46,318
+Now try it on your own AWS server's access log.
+

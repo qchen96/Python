@@ -1,0 +1,24 @@
+1
+00:00:00,300 --> 00:00:08,908
+Project B, Spam Shield. A spam filter for text messages, trained on more than five thousand real ones.
+
+2
+00:00:09,808 --> 00:00:20,495
+Thirteen percent of the messages are spam. Three classifiers on word statistics all score close to 99 percent; the support vector machine is best.
+
+3
+00:00:21,395 --> 00:00:33,423
+Precision 98.6 percent, recall 92.6: it caught 138 spam messages, missed 11, and wrongly flagged only two good ones.
+
+4
+00:00:34,323 --> 00:00:48,505
+The spammiest words are text, call, free and claim. But look: the parcel delivery scam passes as ham. The data is from around 2012, before such scams were common.
+
+5
+00:00:49,405 --> 00:00:56,063
+And the REST service: four of four as expected, and an empty message is rejected by validation.
+
+6
+00:00:56,963 --> 00:01:05,401
+Look at precision and recall, not just accuracy. And remember: a model knows only the world it was trained on.
+

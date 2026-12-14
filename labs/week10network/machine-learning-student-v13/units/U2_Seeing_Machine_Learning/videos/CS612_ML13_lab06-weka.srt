@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:13,952
+Lab 6. The Weka labs are done in the Explorer, but the zip includes a script that runs all six experiments from Weka's command line, so you can check your answers. This is its real output.
+
+2
+00:00:14,852 --> 00:00:32,448
+Iris, with ten-fold cross-validation. J48 and Naive Bayes are right 96 percent of the time, k nearest neighbours and random forest 95.3. The confusion matrix shows the trouble: versicolor and virginica overlap.
+
+3
+00:00:33,348 --> 00:00:48,939
+Boston house prices. Linear regression reaches a correlation of 0.845; the random forest 0.939, with a typical error of about two thousand dollars. Tree ensembles beat the straight line.
+
+4
+00:00:49,839 --> 00:01:14,665
+k-means, without labels, misplaces 17 irises. Version 12 of the tutorial said 5; this is the corrected number. Information gain ranks the petal measurements first. Testing on the training data flatters the model, 98.7 against 94.7 percent. And on the CPU dataset, the forest wins again.
+
+5
+00:01:15,565 --> 00:01:24,078
+Ensembles usually win, honest evaluation needs cross-validation, and clustering finds geometry, not labels.
+

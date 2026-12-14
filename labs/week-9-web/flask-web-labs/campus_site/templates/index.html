@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <h1>Welcome!</h1>
+    <p>This site lists {{ course_count }} courses. Every page you see was built by a Python
+       function and a Jinja2 template, on request, at {{ now.strftime("%H:%M:%S") }}.</p>
+    <p><a class="button" href="{{ url_for('courses') }}">Browse the courses</a></p>
+{% endblock %}

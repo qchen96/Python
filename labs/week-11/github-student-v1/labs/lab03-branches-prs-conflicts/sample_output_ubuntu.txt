@@ -1,0 +1,161 @@
+# Lab 3 test run (ubuntu)
+
+## Part A: a branch and a pull request
+
+$ git switch -c add-about
+Switched to a new branch 'add-about'
+
+$ printf '\n## About\n\nI am learning Git and GitHub.\n' >> README.md
+
+$ git commit -am "Add an About section to the README"
+[add-about d99d56f] Add an About section to the README
+ 1 file changed, 4 insertions(+)
+
+$ git push -u origin add-about
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 415 bytes | 415.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/git-practice.git
+ * [new branch]      add-about -> add-about
+branch 'add-about' set up to track 'origin/add-about'.
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+From https://github.com/alexrivera-cs/git-practice
+   7292072..4a6e4e8  main       -> origin/main
+Updating 7292072..4a6e4e8
+Fast-forward
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+$ git branch -d add-about
+Deleted branch add-about (was d99d56f).
+
+$ git push origin --delete add-about
+To https://github.com/alexrivera-cs/git-practice.git
+ - [deleted]         add-about
+
+$ git log --oneline --graph
+*   4a6e4e8 Merge pull request #1 from alexrivera-cs/add-about
+|\
+| * d99d56f Add an About section to the README
+|/
+* 7292072 Update README.md
+* f09eac1 Greet GitHub by name
+* c203503 Ignore caches, virtual environments, secrets and logs
+* 38fc1a3 Add README and hello.py
+
+## Part B: a merge conflict
+
+$ bash labs/lab03-branches-prs-conflicts/make_conflict.sh
+Ready. Two branches changed the same line of README.md:
+* 034e525 Say which city in the title
+| * 676d631 Rename the app to Weather Dashboard
+|/
+* e91388d Add README
+
+Next:  cd conflict-practice   then   git merge fix-title
+
+$ cd conflict-practice
+
+$ git merge fix-title
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ cat README.md
+<<<<<<< HEAD
+# Weather Dashboard
+=======
+# Weather App for New York
+>>>>>>> fix-title
+
+Shows the weather for a city.
+
+$ printf '# Weather Dashboard for New York\n\nShows the weather for a city.\n' > README.md
+
+$ git add README.md
+
+$ git commit --no-edit
+[main 9307539] Merge branch 'fix-title'
+
+$ git log --oneline --graph
+*   9307539 Merge branch 'fix-title'
+|\
+| * 034e525 Say which city in the title
+* | 676d631 Rename the app to Weather Dashboard
+|/
+* e91388d Add README
+
+## Part B (extra): backing out of a merge with --abort
+
+$ cd conflict-practice
+
+$ git merge fix-title
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git merge --abort
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+## Part C: an issue, a tag and a release
+
+$ printf '\n## Run it\n\n    python hello.py\n' >> README.md
+
+$ git commit -am "Add run instructions to the README (fixes #2)"
+[main dee368a] Add run instructions to the README (fixes #2)
+ 1 file changed, 4 insertions(+)
+
+$ git push
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 421 bytes | 421.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/git-practice.git
+   4a6e4e8..dee368a  main -> main
+
+$ git tag -a v1.0 -m "First release of my practice repository"
+
+$ git push origin v1.0
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 201 bytes | 201.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/git-practice.git
+ * [new tag]         v1.0 -> v1.0
+
+$ git tag -n
+v1.0            First release of my practice repository
+
+$ git log --oneline --decorate -3
+dee368a (HEAD -> main, tag: v1.0, origin/main) Add run instructions to the README (fixes #2)
+4a6e4e8 Merge pull request #1 from alexrivera-cs/add-about
+d99d56f Add an About section to the README
+

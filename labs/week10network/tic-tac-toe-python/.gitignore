@@ -1,0 +1,4 @@
+java/out/
+__pycache__/
+*.pyc
+docs/~$*

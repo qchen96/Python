@@ -1,0 +1,16 @@
+1
+00:00:00,300 --> 00:00:09,917
+Lab 8. A multi-layer perceptron that reads handwritten digits, trained until it reaches 98 percent on ten thousand test images.
+
+2
+00:00:10,817 --> 00:00:34,988
+Sixty thousand training images in 938 batches. The network has 535,818 parameters. After one epoch it is already right 96 percent of the time; then it crawls, and reaches 98.03 percent at epoch ten, in two and a half minutes. Every improvement is saved as a checkpoint.
+
+3
+00:00:35,888 --> 00:00:43,271
+Run it again, and it finds the checkpoint, sees that the target is already reached, and stops at once.
+
+4
+00:00:44,171 --> 00:00:54,194
+The easy patterns are learned in one epoch; the ambiguous digits take the rest. Keep the saved weights: Lab 11 serves them as a web service.
+

@@ -1,0 +1,52 @@
+diff --git a/test_weather_stats.py b/test_weather_stats.py
+index 1ff82cf..4589a8b 100644
+--- a/test_weather_stats.py
++++ b/test_weather_stats.py
+@@ -4,7 +4,7 @@
+ """
+ import unittest
+ 
+-from weather_stats import report_html, sort_stats, summarise, table
++from weather_stats import report_html, resolve, sort_stats, summarise, table
+ 
+ ROWS = [
+     {"date": "2025-01-01", "city": "Testville", "t_min": -2.0, "t_max": 4.0, "rain_mm": 0.0},
+@@ -42,5 +42,10 @@ class SortTest(unittest.TestCase):
+         self.assertEqual(list(sort_stats(stats, "rain")), ["Testville", "Dryville"])
+ 
+ 
++class ResolveTest(unittest.TestCase):
++    def test_city_names_match_in_any_case(self):
++        self.assertEqual(resolve(["mumbai", "LONDON", "Paris"], ["London", "Mumbai"]), (["Mumbai", "London"], ["Paris"]))
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/weather_stats.py b/weather_stats.py
+index 27345fb..24bed92 100644
+--- a/weather_stats.py
++++ b/weather_stats.py
+@@ -48,6 +48,13 @@ def summarise(rows):
+     }
+ 
+ 
++def resolve(names, known):
++    """City names as the user typed them -> (names as in the data, names not found); any upper/lower case."""
++    by_lower = {k.lower(): k for k in known}
++    found = [by_lower[n.lower()] for n in names if n.lower() in by_lower]
++    return found, [n for n in names if n.lower() not in by_lower]
++
++
+ def sort_stats(stats, key):
+     """The same statistics, largest value of SORT_KEYS[key] first."""
+     return dict(sorted(stats.items(), key=lambda item: item[1][SORT_KEYS[key]], reverse=True))
+@@ -89,8 +96,7 @@ def main(argv):
+         sort_key = argv[i + 1]
+         argv = argv[:i] + argv[i + 2:]
+     data = load()
+-    cities = argv or sorted(data)
+-    unknown = [c for c in cities if c not in data]
++    cities, unknown = resolve(argv, data) if argv else (sorted(data), [])
+     if unknown:
+         sys.exit(f"Unknown city: {', '.join(unknown)}. Known: {', '.join(sorted(data))}")
+     stats = {c: summarise(data[c]) for c in cities}

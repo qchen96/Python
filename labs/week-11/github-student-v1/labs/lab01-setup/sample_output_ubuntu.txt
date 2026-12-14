@@ -1,0 +1,47 @@
+# Lab 1 test run (ubuntu): Linux 6.6.87.2-microsoft-standard-WS; HOME is a new, empty folder
+
+$ git --version
+git version 2.43.0
+
+$ git config --global user.name "Alex Rivera"
+
+$ git config --global user.email "12345678+alexrivera-cs@users.noreply.github.com"
+
+$ git config --global init.defaultBranch main
+
+$ git config --global pull.rebase false
+
+$ git config --global core.editor "code --wait"
+
+$ git config --global --list
+user.name=Alex Rivera
+user.email=12345678+alexrivera-cs@users.noreply.github.com
+init.defaultbranch=main
+pull.rebase=false
+core.editor=code --wait
+
+$ git config --show-origin --get credential.helper || echo "(no credential helper configured)"
+(no credential helper configured)
+
+$ ssh-keygen -t ed25519 -C "12345678+alexrivera-cs@users.noreply.github.com"
+(asked for a file name: Enter; passphrase: typed twice; key saved)
+
+$ ls ~/.ssh
+id_ed25519
+id_ed25519.pub
+
+$ cut -c1-60 ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICeK4UuOpZ/qS+s3Ipta3Sid
+
+$ ssh -T git@github.com
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+git@github.com: Permission denied (publickey).
+
+$ ssh-keygen -l -f ~/.ssh/known_hosts
+256 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU |1|BU4Gl4igZ1sDONDh6SsTeuE1Dhg=|2v8F/ykjZkT5w0i3ZqT0/LSH0GA= (ED25519)
+
+$ git ls-remote --heads https://github.com/octocat/Hello-World.git
+7fd1a60b01f91b314f59955a4e4d4e80d8edf11d	refs/heads/master
+b1b3f9723831141a31a1a7252a213e216ea76e56	refs/heads/octocat-patch-1
+b3cbd5bbd7e81436d2eee04537ea2b4c0cad4cdf	refs/heads/test
+

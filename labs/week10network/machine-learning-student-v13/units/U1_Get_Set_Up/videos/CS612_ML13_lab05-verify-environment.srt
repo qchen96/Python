@@ -1,0 +1,12 @@
+1
+00:00:00,300 --> 00:00:11,622
+Lab 5. One program that checks the whole machine-learning environment of this tutorial. Everything you will see was run on the test machine, and the output is real.
+
+2
+00:00:12,522 --> 00:00:37,117
+The program imports twelve packages and prints their versions: PyTorch 2.15, scikit-learn 1.9, pandas 3.1, NumPy 2.5. The device is the CPU, exactly as on the course VM. A seeded random tensor, a plot written to disk, the MNIST data found, and the last line: all checks passed.
+
+3
+00:00:38,017 --> 00:00:49,405
+If a package is missing, the script tells you the exact pip command, and exits with code one. Next, open the notebook version in JupyterLab and run all cells.
+

@@ -1,0 +1,108 @@
+# Lab 5 test run (windows)
+
+## Part A: the profile README
+
+$ mkdir alexrivera-cs && cd alexrivera-cs
+
+$ cp ../templates/profile-README.md README.md
+
+$ head -4 README.md
+### Hi, I'm Alex Rivera 👋
+
+Computer science student at **YOUR UNIVERSITY** (class of 2028), interested in
+**web services, machine learning and cloud computing**. Looking for a **summer 2028 software engineering internship**.
+
+$ git init
+Initialized empty Git repository in C:/Users/alex/github-student-v1/alexrivera-cs/.git/
+
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Add my profile README"
+[main (root-commit) 5b1ee73] Add my profile README
+ 1 file changed, 30 insertions(+)
+ create mode 100644 README.md
+
+$ git remote add origin https://github.com/alexrivera-cs/alexrivera-cs.git
+
+$ git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 1.13 KiB | 1.13 MiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/alexrivera-cs/alexrivera-cs.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+## Part B: the portfolio site
+
+$ cp -r sample-pages-site alexrivera-cs.github.io
+
+$ cd alexrivera-cs.github.io
+
+$ ls -A
+.nojekyll
+README.md
+images
+index.html
+style.css
+
+$ python ../labs/lab05-profile-and-pages/check_site.py
+checked 1 page(s) in alexrivera-cs.github.io/
+WARNING: index.html: still contains the sample text 'Alex Rivera' (6 times): replace it with yours
+WARNING: index.html: still contains the sample text 'alexrivera-cs' (4 times): replace it with yours
+WARNING: index.html: still contains the sample text 'Example University' (3 times): replace it with yours
+WARNING: index.html: still contains the sample text 'example.com' (2 times): replace it with yours
+OK: no broken links or images
+
+# (a deliberate mistake: images/digit-sketchpad.jpg renamed to images/Digit-Sketchpad.jpg)
+$ python ../labs/lab05-profile-and-pages/check_site.py
+checked 1 page(s) in alexrivera-cs.github.io/
+WARNING: index.html: still contains the sample text 'Alex Rivera' (6 times): replace it with yours
+WARNING: index.html: still contains the sample text 'alexrivera-cs' (4 times): replace it with yours
+WARNING: index.html: still contains the sample text 'Example University' (3 times): replace it with yours
+WARNING: index.html: still contains the sample text 'example.com' (2 times): replace it with yours
+ERROR:   index.html: images/digit-sketchpad.jpg differs from the file name in upper/lower case (breaks on GitHub Pages)
+1 error(s): fix them before you push
+
+$ cp ../templates/gitattributes .gitattributes
+
+$ git init
+Initialized empty Git repository in C:/Users/alex/github-student-v1/alexrivera-cs.github.io/.git/
+
+$ git add .
+
+$ git commit -m "Portfolio site, first version"
+[main (root-commit) 841323d] Portfolio site, first version
+ 9 files changed, 212 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .nojekyll
+ create mode 100644 README.md
+ create mode 100644 images/avatar.svg
+ create mode 100644 images/digit-sketchpad.jpg
+ create mode 100644 images/log-detective.png
+ create mode 100644 images/weather-stats.png
+ create mode 100644 index.html
+ create mode 100644 style.css
+
+$ git remote add origin https://github.com/alexrivera-cs/alexrivera-cs.github.io.git
+
+$ git push -u origin main
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (12/12), 119.37 KiB | 4.12 MiB/s, done.
+Total 12 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/alexrivera-cs/alexrivera-cs.github.io.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ python -m http.server 8000
+Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...
+
+$ curl -s http://127.0.0.1:8000/ | grep -o "<title>.*</title>"      # in a second terminal
+<title>Alex Rivera · Software Engineering Student</title>
+

@@ -1,0 +1,23 @@
+========================================================
+CS612 ML TUTORIAL v13 - ENVIRONMENT CHECK
+========================================================
+Python       : 3.14.7  (Windows AMD64)
+  ok  numpy          2.5.4
+  ok  pandas         3.1.1
+  ok  scipy          1.18.1
+  ok  matplotlib     3.11.2
+  ok  seaborn        0.13.2
+  ok  scikit-learn   1.9.1
+  ok  torch          2.15.0+cpu
+  ok  torchvision    0.29.2+cpu
+  ok  pillow         13.0.0
+  ok  opencv-python  5.0.0
+  ok  jupyterlab     4.6.6
+  ok  ipykernel      7.4.0
+
+Compute device: cpu  (CPU mode - expected on a VM)
+Tensor test   : 3x3 random matrix, sum = -2.3238
+Plot test     : scores.png written (9,038 bytes)
+MNIST data    : found in C:/Users/lixin/mlv13env/data\MNIST\raw (8 files)
+========================================================
+ALL CHECKS PASSED

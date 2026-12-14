@@ -1,0 +1,441 @@
+# Lab 6 test run (ubuntu)
+
+## Part A: issue templates (then, on github.com: milestone Sprint 1, issues #1 and #2, a project board)
+
+$ mkdir -p .github/ISSUE_TEMPLATE
+
+$ cp ../../templates/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/
+
+$ git add .github
+
+$ git commit -m "Add issue templates for user stories and bug reports"
+[main b467c50] Add issue templates for user stories and bug reports
+ 2 files changed, 30 insertions(+)
+ create mode 100644 .github/ISSUE_TEMPLATE/bug-report.md
+ create mode 100644 .github/ISSUE_TEMPLATE/user-story.md
+
+$ git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (6/6), 915 bytes | 915.00 KiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+   0ca8879..b467c50  main -> main
+
+## Part B: a feature on a branch, through a pull request
+
+$ git switch -c 1-sort-option
+Switched to a new branch '1-sort-option'
+
+$ git apply ../../labs/lab06-sprint-and-docs/sort-option.patch
+
+$ git diff --stat
+ test_weather_stats.py |  9 ++++++++-
+ weather_stats.py      | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+$ python -m unittest
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+
+$ python weather_stats.py --sort rain
+City         Mean  Hottest  Coldest  Rainy days     Rain
+Mumbai      27.5C    40.2C    15.1C         116   3351 mm
+New York    12.7C    34.4C    -9.1C         112   1017 mm
+Sydney      18.4C    33.2C     3.6C         100    843 mm
+London      11.4C    26.9C    -4.5C         146    701 mm
+
+Report: output/report.html  (summary: output/summary.json)
+
+$ git commit -am "Add --sort to order the table, largest first (#1)"
+[1-sort-option 25bfa2b] Add --sort to order the table, largest first (#1)
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+$ git push -u origin 1-sort-option
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 2.35 KiB | 2.35 MiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new branch]      1-sort-option -> 1-sort-option
+branch '1-sort-option' set up to track 'origin/1-sort-option'.
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+From https://github.com/alexrivera-cs/weather-stats
+   b467c50..7f46e98  main       -> origin/main
+Updating b467c50..7f46e98
+Fast-forward
+ test_weather_stats.py |  9 ++++++++-
+ weather_stats.py      | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+$ git branch -d 1-sort-option
+Deleted branch 1-sort-option (was 25bfa2b).
+
+## Part C: a technical document, version 1.0, then a reviewed revision
+
+$ git switch -c 2-user-guide
+Switched to a new branch '2-user-guide'
+
+$ cp ../../labs/lab06-sprint-and-docs/user-guide-v1.md docs/USER_GUIDE.md
+
+$ git add docs/USER_GUIDE.md
+
+$ git commit -m "Add a user guide (#2)"
+[2-user-guide 2aed626] Add a user guide (#2)
+ 1 file changed, 46 insertions(+)
+ create mode 100644 docs/USER_GUIDE.md
+
+$ git push -u origin 2-user-guide
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.13 KiB | 1.13 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new branch]      2-user-guide -> 2-user-guide
+branch '2-user-guide' set up to track 'origin/2-user-guide'.
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+From https://github.com/alexrivera-cs/weather-stats
+   7f46e98..9453cca  main       -> origin/main
+Updating 7f46e98..9453cca
+Fast-forward
+ docs/USER_GUIDE.md | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 docs/USER_GUIDE.md
+
+$ git branch -d 2-user-guide
+Deleted branch 2-user-guide (was 2aed626).
+
+$ git tag -a docs-v1.0 -m "User guide 1.0"
+
+$ git push origin docs-v1.0
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 189 bytes | 189.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new tag]         docs-v1.0 -> docs-v1.0
+
+$ git switch -c revise-user-guide
+Switched to a new branch 'revise-user-guide'
+
+$ cp ../../labs/lab06-sprint-and-docs/user-guide-v2.md docs/USER_GUIDE.md
+
+$ git diff --word-diff docs/USER_GUIDE.md
+diff --git a/docs/USER_GUIDE.md b/docs/USER_GUIDE.md
+index d68e082..0a2f30f 100644
+--- a/docs/USER_GUIDE.md
++++ b/docs/USER_GUIDE.md
+@@ -1,13 +1,13 @@
+# Weather Stats User Guide
+
+Version [-1.0-]{+1.1+}
+
+Weather Stats summarises a year of daily weather for several cities: mean temperature, the hottest and the coldest
+day, rainy days and total rain. It prints a table and writes an HTML report.
+
+## Requirements
+
+Python [-3-]{+3.10 or newer+} on Windows, macOS or Linux. No packages to install.
+
+## Install
+
+@@ -30,10 +30,18 @@ This creates `data/daily_weather.csv`, one row per city and day.
+The table appears in the terminal. The same numbers are saved in `output/report.html` (open it in a browser) and
+`output/summary.json` (for other programs).
+
+{+## Sort the table+}
+
+{+    python weather_stats.py --sort rain      wettest city first+}
+
+{+`--sort` puts the largest value first. It accepts `mean`, `hottest`, `coldest`, `rainy` (rainy days) and `rain`+}
+{+(total rain), and works together with city names.+}
+
+## Read the report
+
+- **Mean** is the average of the daily mean temperatures, in degrees Celsius.
+- **Hottest** and **Coldest** are the highest maximum and the lowest minimum of the [-year.-]{+year, with their dates in the+}
+{+  HTML report.+}
+- A **rainy day** has at least 1 mm of rain.
+- **Rain** is the total for the year, in millimetres.
+
+@@ -43,4 +51,5 @@ The table appears in the terminal. The same numbers are saved in `output/report.
+|---|---|
+| `No data yet: run  python get_data.py  first.` | Run `python get_data.py`, then try again |
+| `Unknown city: ...` | Use one of the cities that the message lists, spelt exactly as shown |
+{+| `--sort needs one of: ...` | Put one of the listed words after `--sort` |+}
+| `python: command not found` | Type `python3` instead (macOS, Linux) |
+
+$ git commit -am "Revise the user guide: --sort, Python version, dates in the report"
+[revise-user-guide 3432f5a] Revise the user guide: --sort, Python version, dates in the report
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+$ git push -u origin revise-user-guide
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 687 bytes | 687.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new branch]      revise-user-guide -> revise-user-guide
+branch 'revise-user-guide' set up to track 'origin/revise-user-guide'.
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 11, done.
+remote: Counting objects: 100% (11/11), done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 5 (delta 3), reused 0 (delta 0), pack-reused 0
+From https://github.com/alexrivera-cs/weather-stats
+   9453cca..6b346eb  main       -> origin/main
+Updating 9453cca..6b346eb
+Fast-forward
+ docs/USER_GUIDE.md | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+$ git branch -D revise-user-guide
+Deleted branch revise-user-guide (was 3432f5a).
+
+## Part D: the history of a document, and three ways back
+
+$ git log --oneline -- docs/USER_GUIDE.md
+334cadb Apply suggestions from code review
+3432f5a Revise the user guide: --sort, Python version, dates in the report
+2aed626 Add a user guide (#2)
+
+$ git diff --stat docs-v1.0 -- docs/USER_GUIDE.md
+ docs/USER_GUIDE.md | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+$ git blame -L 3,10 docs/USER_GUIDE.md
+3432f5aa (Alex Rivera 2026-11-07 12:49:00 -0500  3) Version 1.1
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  4)
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  5) Weather Stats summarises a year of daily weather for several cities: mean temperature, the hottest and the coldest
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  6) day, rainy days and total rain. It prints a table and writes an HTML report.
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  7)
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  8) ## Requirements
+2aed6262 (Alex Rivera 2026-11-07 12:38:00 -0500  9)
+334cadbd (Alex Rivera 2026-11-07 12:51:00 -0500 10) Python 3.10 or newer on Windows, macOS or Linux. No packages to install: the standard library is enough.
+
+$ git show docs-v1.0:docs/USER_GUIDE.md | head -9
+# Weather Stats User Guide
+
+Version 1.0
+
+Weather Stats summarises a year of daily weather for several cities: mean temperature, the hottest and the coldest
+day, rainy days and total rain. It prints a table and writes an HTML report.
+
+## Requirements
+
+
+$ sed -i.bak '/^## Troubleshooting/,$d' docs/USER_GUIDE.md && rm docs/USER_GUIDE.md.bak
+
+$ git commit -am "Shorten the user guide"
+[main 2e70a77] Shorten the user guide
+ 1 file changed, 8 deletions(-)
+
+$ git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 398 bytes | 398.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+   6b346eb..2e70a77  main -> main
+
+$ git revert --no-edit HEAD
+[main 09f23fd] Revert "Shorten the user guide"
+ Date: Sat Nov 7 13:02:00 2026 -0500
+ 1 file changed, 8 insertions(+)
+
+$ git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 680 bytes | 680.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+   2e70a77..09f23fd  main -> main
+
+$ git log --oneline -3
+09f23fd Revert "Shorten the user guide"
+2e70a77 Shorten the user guide
+6b346eb Merge pull request #5 from alexrivera-cs/revise-user-guide
+
+$ git restore --source=docs-v1.0 docs/USER_GUIDE.md
+
+$ git diff --stat
+ docs/USER_GUIDE.md | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+$ git restore docs/USER_GUIDE.md
+
+$ git status --short
+
+$ git tag -a docs-v1.1 -m "User guide 1.1"
+
+$ git push origin docs-v1.1
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 190 bytes | 190.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new tag]         docs-v1.1 -> docs-v1.1
+
+## Part E: release 1.1 at the end of the sprint, then a hotfix (1.1.1)
+
+$ cp ../../templates/CHANGELOG.md CHANGELOG.md     # then fill in version 1.1 (see changelog-example.md)
+
+$ git add CHANGELOG.md
+
+$ git commit -m "Changelog for 1.1"
+[main 668991f] Changelog for 1.1
+ 1 file changed, 16 insertions(+)
+ create mode 100644 CHANGELOG.md
+
+$ git push
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 665 bytes | 665.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+   09f23fd..668991f  main -> main
+
+$ git tag -a v1.1 -m "Weather Stats 1.1: --sort and a user guide"
+
+$ git push origin v1.1
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 204 bytes | 204.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new tag]         v1.1 -> v1.1
+
+$ git switch -c 6-city-case
+Switched to a new branch '6-city-case'
+
+$ git apply ../../labs/lab06-sprint-and-docs/city-case-fix.patch
+
+$ python -m unittest
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+
+$ python weather_stats.py mumbai london
+City         Mean  Hottest  Coldest  Rainy days     Rain
+Mumbai      27.5C    40.2C    15.1C         116   3351 mm
+London      11.4C    26.9C    -4.5C         146    701 mm
+
+Report: output/report.html  (summary: output/summary.json)
+
+$ sed -i.bak 's/spelt exactly as shown/in any upper or lower case/' docs/USER_GUIDE.md && rm docs/USER_GUIDE.md.bak
+
+$ code CHANGELOG.md     # add version 1.1.1 at the top (see changelog-example.md)
+
+$ git commit -am "Accept city names in any case (fixes #6)"
+[6-city-case 037f8d3] Accept city names in any case (fixes #6)
+ 4 files changed, 20 insertions(+), 4 deletions(-)
+
+$ git push -u origin 6-city-case
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (7/7), done.
+Writing objects: 100% (7/7), 2.77 KiB | 708.00 KiB/s, done.
+Total 7 (delta 4), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new branch]      6-city-case -> 6-city-case
+branch '6-city-case' set up to track 'origin/6-city-case'.
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+From https://github.com/alexrivera-cs/weather-stats
+   668991f..6943a37  main       -> origin/main
+Updating 668991f..6943a37
+Fast-forward
+ CHANGELOG.md          |  5 +++++
+ docs/USER_GUIDE.md    |  2 +-
+ test_weather_stats.py |  7 ++++++-
+ weather_stats.py      | 10 ++++++++--
+ 4 files changed, 20 insertions(+), 4 deletions(-)
+
+$ git branch -d 6-city-case
+Deleted branch 6-city-case (was 037f8d3).
+
+$ git tag -a v1.1.1 -m "Weather Stats 1.1.1: city names in any case"
+
+$ git push origin v1.1.1
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 204 bytes | 204.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new tag]         v1.1.1 -> v1.1.1
+
+$ git log --oneline --graph -16
+*   6943a37 Merge pull request #7 from alexrivera-cs/6-city-case
+|\
+| * 037f8d3 Accept city names in any case (fixes #6)
+| * 668991f Changelog for 1.1
+| * 09f23fd Revert "Shorten the user guide"
+| * 2e70a77 Shorten the user guide
+|/
+*   6b346eb Merge pull request #5 from alexrivera-cs/revise-user-guide
+|\
+| * 334cadb Apply suggestions from code review
+| * 3432f5a Revise the user guide: --sort, Python version, dates in the report
+|/
+*   9453cca Merge pull request #4 from alexrivera-cs/2-user-guide
+|\
+| * 2aed626 Add a user guide (#2)
+|/
+*   7f46e98 Merge pull request #3 from alexrivera-cs/1-sort-option
+|\
+| * 25bfa2b Add --sort to order the table, largest first (#1)
+| * b467c50 Add issue templates for user stories and bug reports
+|/
+* 0ca8879 Weather Stats: a year of weather per city, as a table and an HTML report
+
+$ git describe --tags
+v1.1.1
+

@@ -1,0 +1,157 @@
+# Lab 4 test run (ubuntu)
+
+$ mkdir projects
+
+$ cp -r labs/lab04-publish-a-project/starter-project projects/weather-stats
+
+$ cd projects/weather-stats
+
+$ python get_data.py
+Wrote 1460 rows for 4 cities to data/daily_weather.csv (49 KB)
+
+$ python weather_stats.py
+City         Mean  Hottest  Coldest  Rainy days     Rain
+London      11.4C    26.9C    -4.5C         146    701 mm
+Mumbai      27.5C    40.2C    15.1C         116   3351 mm
+New York    12.7C    34.4C    -9.1C         112   1017 mm
+Sydney      18.4C    33.2C     3.6C         100    843 mm
+
+Report: output/report.html  (summary: output/summary.json)
+
+$ python -m unittest
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+$ cp ../../templates/python.gitignore .gitignore
+
+$ echo "API_KEY=sk-test-not-a-real-key" > .env
+
+$ git init
+Initialized empty Git repository in /home/alex/github-student-v1/projects/weather-stats/.git/
+
+$ git status --short
+?? .gitignore
+?? README.md
+?? get_data.py
+?? requirements.txt
+?? test_weather_stats.py
+?? weather_stats.py
+
+$ git status --short --ignored
+?? .gitignore
+?? README.md
+?? get_data.py
+?? requirements.txt
+?? test_weather_stats.py
+?? weather_stats.py
+!! .env
+!! __pycache__/
+!! data/
+!! output/
+
+$ git check-ignore -v .env data/daily_weather.csv output/report.html
+.gitignore:14:.env	.env
+.gitignore:21:data/	data/daily_weather.csv
+.gitignore:30:output/	output/report.html
+
+$ cp ../../labs/lab04-publish-a-project/example-README.md README.md
+
+$ mkdir docs
+
+(ffmpeg not installed here: the GIF step was run on Windows; a PNG stands in for it)
+$ ls -l docs
+total 60
+-rw-r--r-- 1 alex alex 59980 Nov  7 21:37 demo.gif
+
+$ sed 's/YOUR FULL NAME/Alex Rivera/' ../../templates/LICENSE-MIT.txt > LICENSE
+
+$ cp ../../templates/gitattributes .gitattributes
+
+$ git add .
+
+$ git status --short
+A  .gitattributes
+A  .gitignore
+A  LICENSE
+A  README.md
+A  docs/demo.gif
+A  get_data.py
+A  requirements.txt
+A  test_weather_stats.py
+A  weather_stats.py
+
+$ git grep --cached -n -I -i -E "(api_key|secret|password|token)[[:space:]]*[:=]" || echo "no secrets found"
+no secrets found
+
+$ find . -path ./.git -prune -o -type f -size +5M -print
+
+$ git commit -m "Weather Stats: a year of weather per city, as a table and an HTML report"
+[main (root-commit) 0ca8879] Weather Stats: a year of weather per city, as a table and an HTML report
+ 9 files changed, 325 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 LICENSE
+ create mode 100644 README.md
+ create mode 100644 docs/demo.gif
+ create mode 100644 get_data.py
+ create mode 100644 requirements.txt
+ create mode 100644 test_weather_stats.py
+ create mode 100644 weather_stats.py
+
+$ du -sh .git
+300K	.git
+
+$ git remote add origin https://github.com/alexrivera-cs/weather-stats.git
+
+$ git push -u origin main
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (12/12), 59.89 KiB | 29.95 MiB/s, done.
+Total 12 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git tag -a v1.0 -m "Weather Stats 1.0"
+
+$ git push origin v1.0
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 186 bytes | 186.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/alexrivera-cs/weather-stats.git
+ * [new tag]         v1.0 -> v1.0
+
+## Pitfall: a secret that was committed by mistake
+
+$ cd oops-demo
+
+$ git add -f .env
+
+$ git commit -m "Add settings"
+[main 4f3e3e1] Add settings
+ 1 file changed, 1 insertion(+)
+ create mode 100644 .env
+
+$ git rm --cached .env
+rm '.env'
+
+$ git commit -m "Stop tracking .env"
+[main 7264bbf] Stop tracking .env
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 .env
+
+$ git ls-files .env
+
+$ git log --oneline -- .env
+7264bbf Stop tracking .env
+4f3e3e1 Add settings
+
+$ git show HEAD~1:.env
+API_KEY=sk-test-not-a-real-key
+

@@ -1,0 +1,36 @@
+1
+00:00:00,300 --> 00:00:08,413
+Project A, the Digit Sketchpad. A web page where you draw a digit, and a neural network on the server reads it.
+
+2
+00:00:09,313 --> 00:00:17,770
+First, train the network with data augmentation, so it copes with real drawings: 99 percent in four epochs.
+
+3
+00:00:18,670 --> 00:00:27,059
+The automatic test draws every digit five times, the way a mouse would, and sends it to the API: fifty out of fifty.
+
+4
+00:00:27,959 --> 00:00:32,008
+Now the real thing, in a browser on the test machine.
+
+5
+00:00:32,908 --> 00:00:38,541
+Two strokes with the mouse: a seven, read with 100 percent confidence.
+
+6
+00:00:39,441 --> 00:00:44,870
+A four: 99.8 percent, with a little doubt about a nine.
+
+7
+00:00:45,770 --> 00:00:47,234
+And a five.
+
+8
+00:00:49,770 --> 00:00:54,034
+FastAPI also documents the API automatically.
+
+9
+00:00:54,934 --> 00:01:06,051
+The canvas becomes a picture, the picture becomes JSON, and the network answers. The secret is preprocessing every drawing exactly the way MNIST was prepared.
+

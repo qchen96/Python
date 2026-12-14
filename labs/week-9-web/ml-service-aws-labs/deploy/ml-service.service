@@ -1,0 +1,18 @@
+# Lab 6.3: a systemd unit. systemd starts gunicorn at boot and restarts it if it ever stops.
+# setup_server.sh replaces __USER__, __APP_DIR__ and __PORT__ and installs it as
+# /etc/systemd/system/ml-service.service
+[Unit]
+Description=ML REST service (Flask app served by gunicorn)
+After=network.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__
+# 2 worker processes, each with its own copy of the models; only Nginx can reach this port.
+ExecStart=__APP_DIR__/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:__PORT__ --access-logfile - app:app
+Environment=SERVER_NAME_LABEL=aws-ec2
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

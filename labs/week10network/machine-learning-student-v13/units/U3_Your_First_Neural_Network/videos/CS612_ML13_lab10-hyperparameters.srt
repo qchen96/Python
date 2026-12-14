@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:07,198
+Lab 10. The same network trained seven times, changing one hyperparameter at a time.
+
+2
+00:00:08,098 --> 00:00:28,184
+The learning rate first. At 1.0 the network never learns: about 10 percent, chance level. At 0.00001 it learns slowly, 91 percent after five epochs. At 0.001, 96 percent after the first.
+
+3
+00:00:29,084 --> 00:00:34,143
+The same story as a plot. Always tune the learning rate first.
+
+4
+00:00:35,084 --> 00:00:44,742
+The summary of all seven runs. Small and large batches end in the same place; the narrow network underfits; the widest one is best.
+
+5
+00:00:45,642 --> 00:00:53,035
+Learning rate first, then the architecture. And always one change at a time, from the same seed.
+

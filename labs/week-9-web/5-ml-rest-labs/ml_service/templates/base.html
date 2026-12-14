@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Models{% endblock %} - ML Service</title>
+<style>
+  :root { --navy: #1f4e79; --cyan: #0090c8; --ink: #1a2a38; --gray: #5a6472; --bg: #f4f7fa; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+         color: var(--ink); margin: 0; line-height: 1.45; }
+  header { background: var(--navy); color: white; padding: .8rem 1.4rem; display: flex;
+           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  header a { color: white; text-decoration: none; font-weight: 700; }
+  header small { opacity: .8; }
+  main { max-width: 860px; margin: 1.2rem auto; padding: 0 1rem; }
+  .card { background: white; border-radius: 8px; padding: 1rem 1.3rem; margin-bottom: 1rem;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .muted { color: var(--gray); }
+  .button, button { background: var(--cyan); color: white; border: none; border-radius: 4px;
+                    padding: .55rem 1.1rem; font: inherit; cursor: pointer; text-decoration: none;
+                    display: inline-block; }
+  button.secondary { background: #8a95a2; }
+  label { display: block; font-weight: 600; margin-top: .6rem; }
+  input[type=number] { width: 100%; padding: .4rem; font: inherit; }
+  .bar { display: flex; align-items: center; gap: .5rem; margin: .25rem 0; }
+  .bar span:first-child { width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .track { flex: 1; background: #e9eff5; border-radius: 4px; height: 1.1rem; }
+  .bar .fill { background: var(--cyan); height: 100%; border-radius: 4px; transition: width .3s; }
+  .bar.best .fill { background: #2e8b57; }
+  .answer { font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+  pre { background: var(--ink); color: #d6f0ff; padding: .7rem .9rem; border-radius: 6px;
+        overflow-x: auto; font-size: .82rem; white-space: pre-wrap; word-break: break-all; }
+  .error { color: #c0392b; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><a href="/">ML Service</a><small>{{ request.host }}</small></header>
+<main>{% block content %}{% endblock %}</main>
+{% block script %}{% endblock %}
+</body>
+</html>

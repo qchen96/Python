@@ -9,3 +9,7 @@ Course projects for CS661 Python Programming.
 - project-5: budget toolkit package with tests
 - project-7: testing, debugging & data analysis
 - project-8: VS Code debugging lab
+
+## Labs
+
+`labs/` holds weekly lab and practice work: notes, practice drills, environments (week 3-5), debugging (week 7), sockets / HTTP / Flask / REST / AWS ML service (week 9), networking (week 10), GitHub workflow (week 11).

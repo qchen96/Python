@@ -1,0 +1,28 @@
+1
+00:00:00,300 --> 00:00:06,383
+Lab 11. We load the saved digit model and put it behind a REST web service.
+
+2
+00:00:07,283 --> 00:00:18,935
+Loaded into a fresh model, the weights give exactly 98.03 percent, the same as in Lab 8. Then the script writes five test digits as picture files.
+
+3
+00:00:19,835 --> 00:00:22,639
+Now start the service with uvicorn.
+
+4
+00:00:24,835 --> 00:00:32,864
+From a second terminal, upload a picture of a seven with curl. The answer is JSON: digit seven.
+
+5
+00:00:33,764 --> 00:00:39,727
+The Python client checks health and posts all five samples: five correct answers.
+
+6
+00:00:40,764 --> 00:00:47,492
+And a file that is not an image gets a 400 error: the client's mistake, reported properly.
+
+7
+00:00:48,392 --> 00:00:58,815
+Save the state dict, load it into the same class, call eval, and serve. Most deployment bugs are preprocessing that does not match training.
+

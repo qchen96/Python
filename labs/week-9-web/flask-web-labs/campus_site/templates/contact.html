@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+    <h1>Contact us</h1>
+    <p class="muted">{{ count }} message(s) received since the server started.</p>
+    <form method="POST" action="{{ url_for('contact') }}" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" value="{{ form.name }}">
+        {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+
+        <label for="email">Email</label>
+        <input id="email" name="email" value="{{ form.email }}">
+        {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4">{{ form.message }}</textarea>
+        {% if errors.message %}<p class="error">{{ errors.message }}</p>{% endif %}
+
+        <button type="submit">Send</button>
+    </form>
+{% endblock %}

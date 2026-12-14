@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}You{% endblock %}
+{% block content %}
+    <h1>What this server knows about you</h1>
+    <table>
+        <tr><th>Your IP address</th><td>{{ ip }}</td></tr>
+        <tr><th>The address you typed</th><td>{{ host }}</td></tr>
+        <tr><th>Your browser says</th><td>{{ agent }}</td></tr>
+    </table>
+    <p class="muted">127.0.0.1 means you are on the server's own computer. Visit this page from
+       your phone on the same Wi-Fi (Lab 3.6) and the address changes.</p>
+{% endblock %}

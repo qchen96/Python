@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:07,158
+Project C, Movie Night. A recommender learned from one hundred thousand movie ratings.
+
+2
+00:00:08,058 --> 00:00:21,285
+943 people rated 1,682 movies. Averages alone miss by 0.965 stars; learned taste vectors cut that to 0.912.
+
+3
+00:00:22,185 --> 00:00:29,473
+Nobody told it that The Empire Strikes Back follows Star Wars. It discovered that from who rated what.
+
+4
+00:00:31,185 --> 00:00:39,273
+A brand-new user rates five movies. Only their taste vector is learned, and the recommendations follow their taste.
+
+5
+00:00:40,173 --> 00:00:46,281
+Embeddings are learned vectors for users and items; regularisation keeps them from overfitting.
+

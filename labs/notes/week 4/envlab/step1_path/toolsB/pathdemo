@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "pathdemo from toolsB   (file: $0)"

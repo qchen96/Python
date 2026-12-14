@@ -1,0 +1,32 @@
+body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a2a38;
+       line-height: 1.5; background: #f4f7fa; }
+header { background: #1f4e79; color: white; padding: 0.8rem 1.5rem; display: flex;
+         flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+nav a { color: white; text-decoration: none; margin-left: 1rem; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 760px; margin: 1.5rem auto; background: white; padding: 1.2rem 1.8rem;
+       border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+footer { text-align: center; color: #5a6472; font-size: 0.85rem; padding: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.8rem; }
+th, td { border: 1px solid #d8dee6; padding: 0.45rem 0.6rem; text-align: left; }
+th { background: #e9eff5; }
+label { display: block; margin-top: 0.9rem; font-weight: 600; }
+input, textarea { width: 100%; padding: 0.45rem; box-sizing: border-box; font: inherit; }
+form.inline { display: flex; gap: 0.5rem; }
+form.inline input { flex: 1; }
+button, .button { margin-top: 0.8rem; background: #0090c8; color: white; border: none;
+                  padding: 0.55rem 1.2rem; border-radius: 4px; cursor: pointer; font: inherit;
+                  text-decoration: none; display: inline-block; }
+form.inline button { margin-top: 0; }
+.error { color: #c0392b; margin: 0.2rem 0; }
+.success { background: #eaf6ef; color: #1e6b41; padding: 0.6rem 0.8rem; border-radius: 4px; }
+.muted { color: #5a6472; }
+
+/* Phones: less margin and smaller gaps, so nothing has to scroll sideways (Lab 3.6) */
+@media (max-width: 600px) {
+    header { padding: 0.6rem 0.9rem; }
+    nav a { margin-left: 0; margin-right: 0.8rem; }
+    main { margin: 0.6rem; padding: 0.8rem 1rem; }
+    th, td { padding: 0.35rem 0.4rem; }
+}

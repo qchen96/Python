@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ meta.title }}</h1>
+  <p>{{ meta.description }}</p>
+</div>
+<div class="grid">
+  <form class="card" id="form">
+    {% for f in meta.features %}
+      <label for="{{ f.name }}">{{ f.name }}{% if f.unit %} ({{ f.unit }}){% endif %}</label>
+      <input type="number" step="any" id="{{ f.name }}" value="{{ f.default }}">
+      <small class="muted">seen in training: {{ f.min }} to {{ f.max }}</small>
+    {% endfor %}
+    <p><button>Predict</button> <button type="button" class="secondary" id="random">Random values</button></p>
+  </form>
+  <div class="card">
+    <p class="muted">The model says:</p>
+    <div class="answer" id="answer">&mdash;</div>
+    <div id="bars"></div>
+    <p class="muted" id="timing"></p>
+  </div>
+</div>
+<div class="card">
+  <p><b>The same request from a terminal</b> (on any computer that can reach this server):</p>
+  <pre id="curl"></pre>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+const meta = {{ meta|tojson }};
+const url = `/api/models/${meta.name}/predict`;
+
+function features() {
+  const values = {};
+  for (const f of meta.features) values[f.name] = parseFloat(document.getElementById(f.name).value);
+  return values;
+}
+
+function showBars(p) {
+  const bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  for (const [label, prob] of Object.entries(p.probabilities)) {
+    const row = document.createElement("div");
+    row.className = "bar" + (label === p.label ? " best" : "");
+    row.innerHTML = `<span></span><div class="track"><div class="fill" style="width:${prob * 100}%"></div></div>
+                     <span>${(prob * 100).toFixed(1)}%</span>`;
+    row.firstChild.textContent = label;           // textContent: labels are data, not HTML
+    bars.appendChild(row);
+  }
+}
+
+async function predict() {
+  const body = { features: features() };
+  document.getElementById("curl").textContent =
+    `curl -X POST ${location.origin}${url} -H "Content-Type: application/json" -d '${JSON.stringify(body)}'`;
+  const start = performance.now();
+  const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                                      body: JSON.stringify(body) });
+  const result = await response.json();
+  const roundTrip = performance.now() - start;
+  const answer = document.getElementById("answer");
+  if (!response.ok) {
+    answer.className = "answer error";
+    answer.textContent = `${response.status}: ${result.detail}`;
+    document.getElementById("bars").innerHTML = "";
+    return;
+  }
+  const p = result.predictions[0];
+  answer.className = "answer";
+  answer.textContent = `${p.label} (${(p.confidence * 100).toFixed(1)}%)`;
+  showBars(p);
+  document.getElementById("timing").textContent =
+    `Round trip ${roundTrip.toFixed(0)} ms, of which the model itself took ${result.model_ms} ms.`;
+}
+
+document.getElementById("form").onsubmit = e => { e.preventDefault(); predict(); };
+document.getElementById("random").onclick = () => {
+  for (const f of meta.features) {
+    const value = f.min + Math.random() * (f.max - f.min);
+    document.getElementById(f.name).value = Math.round(value * 100) / 100;
+  }
+  predict();
+};
+predict();
+</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ course.code }}{% endblock %}
+{% block content %}
+    <h1>{{ course.code }}: {{ course.title }}</h1>
+    <p>{{ course.credits }} credits. Topics:</p>
+    <ul>
+        {% for topic in course.topics %}<li>{{ topic }}</li>{% endfor %}
+    </ul>
+    <p><a href="{{ url_for('courses') }}">&larr; All courses</a></p>
+{% endblock %}

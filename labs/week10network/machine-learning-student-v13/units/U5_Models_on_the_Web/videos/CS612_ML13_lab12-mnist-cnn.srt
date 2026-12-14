@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:05,148
+Lab 12. A convolutional network for the same digits.
+
+2
+00:00:06,048 --> 00:00:22,755
+220 thousand parameters, fewer than half of the MLP's. After one epoch it already beats the fully trained MLP, and it reaches 99.23 percent at epoch six. Only 77 mistakes in ten thousand.
+
+3
+00:00:23,655 --> 00:00:30,008
+The 32 filters of the first layer: edge detectors that gradient descent found by itself.
+
+4
+00:00:30,908 --> 00:00:36,102
+And some of the digits it still gets wrong. Would you have read them correctly?
+
+5
+00:00:37,002 --> 00:00:42,011
+Weight sharing: one small filter, used everywhere in the image.
+

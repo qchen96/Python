@@ -1,0 +1,36 @@
+1
+00:00:00,300 --> 00:00:15,526
+Lab 16. One Docker image that holds the whole tutorial: Python, PyTorch, scikit-learn, JupyterLab and the MNIST data. Everything you will see was run on the test machine, and the output is real.
+
+2
+00:00:16,426 --> 00:00:38,697
+docker compose build runs the seven steps of the Dockerfile: the slim Python base image, a few system tools, a normal user called jovyan, and pip install of the exact versions, which takes most of the time. The last step bakes MNIST into the image. Two minutes sixteen in all; the image is 3.15 gigabytes.
+
+3
+00:00:39,597 --> 00:00:52,959
+docker compose up starts the container in the background. Both ports are published on 127.0.0.1 only, so nobody else on the network can reach the token-free JupyterLab.
+
+4
+00:00:53,859 --> 00:01:08,891
+Inside, it is Linux, whatever the host is. The versions match the tutorial, MNIST is found without a download, and the file it writes shows up in the notebooks folder on the host: that folder is mounted into the container.
+
+5
+00:01:09,791 --> 00:01:20,149
+Open 127.0.0.1 port 8888: JupyterLab from the container, showing the host's notebooks folder.
+
+6
+00:01:21,049 --> 00:01:36,441
+Lab 16B. Copy Project A into the notebooks folder, open a shell inside the container with docker compose exec ml-lab bash, and train it there: 99 percent after four epochs, in about seventy seconds.
+
+7
+00:01:37,341 --> 00:01:41,425
+The app's test reads all fifty synthetic sketches correctly.
+
+8
+00:01:43,341 --> 00:01:53,658
+Start uvicorn inside the container on all of its interfaces, and the Sketchpad opens on the host at 127.0.0.1 port 8000.
+
+9
+00:01:54,558 --> 00:02:12,365
+docker compose down stops it, and your files stay. In Git Bash on Windows, set MSYS NO PATHCONV to one, or Git Bash rewrites the Linux path. And the v13 container has its own name, so it does not clash with a v12 one.
+

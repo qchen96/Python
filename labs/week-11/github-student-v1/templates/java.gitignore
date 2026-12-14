@@ -1,0 +1,28 @@
+# java.gitignore - copy this file into a Java (Maven, Gradle or plain javac) project as .gitignore
+
+# --- compiled code and build output
+*.class
+target/
+build/
+out/
+.gradle/
+
+# --- packages (build them, do not commit them)
+*.jar
+*.war
+
+# --- secrets: never commit these
+.env
+*.pem
+*.key
+application-local.properties
+
+# --- logs
+*.log
+
+# --- editors and operating systems
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

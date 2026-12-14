@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Draw a digit</h1>
+  <p class="muted">Draw one digit (0&ndash;9) large, in the middle of the box, with your mouse or finger.
+     Your browser shrinks the drawing to the 8 &times; 8 grid the model was trained on and sends those
+     64 numbers to <code>POST /api/models/{{ meta.name }}/predict</code>.</p>
+</div>
+<div class="grid">
+  <div class="card">
+    <canvas id="pad" width="280" height="280"
+            style="border:2px solid #1f4e79; border-radius:6px; touch-action:none; width:100%; max-width:280px"></canvas>
+    <p><button id="clear" class="secondary">Clear</button></p>
+  </div>
+  <div class="card">
+    <p class="muted">What the model sees (8 &times; 8):</p>
+    <canvas id="small" width="160" height="160" style="border:1px solid #ccd"></canvas>
+    <p class="muted">The model says:</p>
+    <div class="answer" id="answer">&mdash;</div>
+    <div id="bars"></div>
+    <p class="muted" id="timing"></p>
+  </div>
+</div>
+<div class="card"><p><b>The request your browser sent:</b></p><pre id="curl">(draw something)</pre></div>
+{% endblock %}
+{% block script %}
+<script>
+const url = "/api/models/{{ meta.name }}/predict";
+const pad = document.getElementById("pad"), ctx = pad.getContext("2d");
+ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "black";
+let drawing = false, timer = null;
+
+function point(e) {
+  const r = pad.getBoundingClientRect();
+  return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height];
+}
+pad.onpointerdown = e => { drawing = true; ctx.beginPath(); ctx.moveTo(...point(e)); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove = e => {
+  if (!drawing) return;
+  ctx.lineTo(...point(e)); ctx.stroke();
+  clearTimeout(timer); timer = setTimeout(predict, 400);     // ask the model when you pause
+};
+pad.onpointerup = pad.onpointercancel = () => { drawing = false; clearTimeout(timer); timer = setTimeout(predict, 150); };
+document.getElementById("clear").onclick = () => {
+  ctx.clearRect(0, 0, pad.width, pad.height);
+  document.getElementById("answer").textContent = "—";
+  document.getElementById("bars").innerHTML = "";
+};
+
+// Make the drawing look like scikit-learn's digits dataset, which was made like this:
+// scale the digit (keeping its shape) into a 32 x 32 black-and-white picture, then cut that
+// into 8 x 8 blocks of 4 x 4 pixels and count the black pixels in each block (0 to 16).
+// The people who wrote the dataset's digits used a thick pen, so we thicken our lines by
+// stamping the picture 2 pixels up, down, left and right (THICKEN). Without that, a plain
+// "1" looks like nothing the model has seen, and it guesses "4".
+const THICKEN = 2;
+function toGrid() {
+  const img = ctx.getImageData(0, 0, pad.width, pad.height).data;
+  let x0 = pad.width, y0 = pad.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < pad.height; y++) for (let x = 0; x < pad.width; x++)
+    if (img[(y * pad.width + x) * 4 + 3] > 0) {
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+  if (x1 < 0) return null;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, scale = (32 - 2 * THICKEN) / Math.max(w, h);
+  const small = document.createElement("canvas");
+  small.width = small.height = 32;
+  const s = small.getContext("2d");
+  for (let dx = -THICKEN; dx <= THICKEN; dx++) for (let dy = -THICKEN; dy <= THICKEN; dy++)
+    s.drawImage(pad, x0, y0, w, h, (32 - w * scale) / 2 + dx, (32 - h * scale) / 2 + dy, w * scale, h * scale);
+  const bits = s.getImageData(0, 0, 32, 32).data;
+  const grid = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    let count = 0;
+    for (let y = 4 * r; y < 4 * r + 4; y++)
+      for (let x = 4 * c; x < 4 * c + 4; x++) if (bits[(y * 32 + x) * 4 + 3] > 100) count++;
+    grid.push(count);
+  }
+  return grid;
+}
+
+function drawSmall(grid) {
+  const s = document.getElementById("small").getContext("2d");
+  for (let i = 0; i < 64; i++) {
+    const v = 255 - Math.round(grid[i] * 255 / 16);
+    s.fillStyle = `rgb(${v},${v},${v})`;
+    s.fillRect((i % 8) * 20, Math.floor(i / 8) * 20, 20, 20);
+  }
+}
+
+async function predict() {
+  const grid = toGrid();
+  if (!grid) return;
+  drawSmall(grid);
+  const body = { features: grid };
+  document.getElementById("curl").textContent = `POST ${location.origin}${url}\n${JSON.stringify(body)}`;
+  const start = performance.now();
+  const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                                      body: JSON.stringify(body) });
+  const result = await response.json();
+  const p = result.predictions[0];
+  document.getElementById("answer").textContent = `${p.label} (${(p.confidence * 100).toFixed(0)}%)`;
+  const bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  const top3 = Object.entries(p.probabilities).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  for (const [label, prob] of top3) {
+    bars.insertAdjacentHTML("beforeend", `<div class="bar${label === p.label ? " best" : ""}"><span>${label}</span>
+      <div class="track"><div class="fill" style="width:${prob * 100}%"></div></div><span>${(prob * 100).toFixed(1)}%</span></div>`);
+  }
+  document.getElementById("timing").textContent =
+    `Round trip ${(performance.now() - start).toFixed(0)} ms (model ${result.model_ms} ms).`;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+1
+00:00:00,300 --> 00:00:06,723
+Lab 9. Four ways to predict house prices, and an important fairness decision.
+
+2
+00:00:07,623 --> 00:00:16,376
+First the data: Boston Housing, 506 neighbourhoods, and California Housing, more than twenty thousand districts.
+
+3
+00:00:17,276 --> 00:00:33,732
+Twelve features: the column that encodes neighbourhood race is dropped. The straight line explains 69 percent of the variation, the neural network 82, and the random forest 88. Rooms and the share of lower-income residents matter most.
+
+4
+00:00:34,632 --> 00:00:41,360
+Predicted against actual prices. The forest's points hug the red line of perfect prediction.
+
+5
+00:00:42,260 --> 00:00:50,298
+On California Housing the gap widens: gradient boosting cuts the typical error from 53 to 31 thousand dollars.
+
+6
+00:00:51,198 --> 00:00:59,961
+On tables, tree ensembles win. And removing the discriminatory column cost nothing: the linear model even improved.
+

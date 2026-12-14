@@ -1,0 +1,24 @@
+1
+00:00:00,300 --> 00:00:08,688
+Project E, Tiny GPT. The architecture behind ChatGPT, small enough to train on a laptop.
+
+2
+00:00:09,588 --> 00:00:20,245
+One point one million characters of Shakespeare, and a model with 826 thousand parameters. Before training, it types random characters.
+
+3
+00:00:21,145 --> 00:00:27,514
+Training: the loss falls from 4.3 to 1.58 in seven minutes on a CPU.
+
+4
+00:00:29,145 --> 00:00:36,454
+After training: speaker names, line lengths, real words, a rhythm, but no meaning.
+
+5
+00:00:38,145 --> 00:00:40,549
+And from any prompt you like.
+
+6
+00:00:46,145 --> 00:00:54,713
+Self-attention and next-token prediction. GPT-2 has the same design, about 150 times bigger.
+

@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:08,073
+Lab 7. First the activation functions, then the five-line training loop that every later lab repeats.
+
+2
+00:00:08,973 --> 00:00:31,059
+The worked examples from the chapter. ReLU of 2.3 is 2.3 and of minus 0.7 is zero. Sigmoid turns a score of 3.1 into 0.957, a probability. Softmax turns five scores into probabilities that add up to one; the third class wins with 72 percent.
+
+3
+00:00:31,959 --> 00:00:39,432
+And here is the plot the script saved: ReLU, sigmoid, tanh, and a softmax example.
+
+4
+00:00:40,332 --> 00:00:59,543
+The training loop on a small learnable dataset. The loss falls from 0.9 to 0.03. The test accuracy peaks at 90 percent in epoch four and then drifts down while the loss keeps falling. That is overfitting, happening live, on 500 samples.
+
+5
+00:01:00,443 --> 00:01:07,372
+Remember the five lines: zero grad, forward, loss, backward, step.
+

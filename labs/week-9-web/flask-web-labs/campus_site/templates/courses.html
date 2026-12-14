@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+    <h1>Courses{% if topic %} about &ldquo;{{ topic }}&rdquo;{% endif %}</h1>
+    <form method="GET" action="{{ url_for('courses') }}" class="inline">
+        <input name="topic" value="{{ topic }}" placeholder="filter by topic, e.g. web">
+        <button type="submit">Filter</button>
+    </form>
+    <table>
+        <tr><th>Code</th><th>Title</th><th>Credits</th></tr>
+        {% for course in courses %}
+        <tr>
+            <td><a href="{{ url_for('course_detail', code=course.code) }}">{{ course.code }}</a></td>
+            <td>{{ course.title }}</td>
+            <td>{{ course.credits }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No course matches that topic.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

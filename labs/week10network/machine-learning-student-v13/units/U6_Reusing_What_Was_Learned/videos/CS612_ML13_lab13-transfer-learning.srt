@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:06,818
+Lab 13. Can a network pretrained on ImageNet help with only two thousand photos?
+
+2
+00:00:07,718 --> 00:00:13,852
+First a sketch: one batch through an LSTM classifier, to see the shapes.
+
+3
+00:00:14,752 --> 00:00:30,429
+Two thousand CIFAR-10 photos. The frozen ResNet describes each image with 512 numbers, computed once in twenty seconds; only a small head trains. The CNN from scratch gets worse as it memorises.
+
+4
+00:00:31,329 --> 00:00:40,341
+The verdict: 81.7 percent with transfer learning, 49.5 from scratch, on exactly the same images.
+
+5
+00:00:41,241 --> 00:00:47,705
+Reuse what a big network already learned. That is how Teachable Machine trains in seconds.
+

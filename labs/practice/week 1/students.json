@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Alice",
+        "age": 20,
+        "major": "Math"
+    },
+    {
+        "name": "Bob",
+        "age": 22,
+        "major": "Computer Science"
+    },
+    {
+        "name": "John",
+        "age": 21,
+        "major": "Data Science"
+    }
+]

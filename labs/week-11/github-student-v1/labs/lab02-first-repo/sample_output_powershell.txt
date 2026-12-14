@@ -1,0 +1,48 @@
+# Lab 2 in Windows PowerShell 5.1.26100.9711 (powershell.exe), Git git version 2.53.0.windows.3
+
+PS> mkdir git-practice | Out-Null; cd git-practice
+
+PS> git init
+Initialized empty Git repository in C:/Users/alex/github-student-v1/git-practice/.git/
+
+# Pitfall: in Windows PowerShell 5.1, > and Out-File write UTF-16 text, which Git treats as binary
+PS> "# Git Practice" > README.md
+
+PS> git add README.md
+
+PS> git diff --cached --stat
+ README.md | Bin 0 -> 34 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+PS> git rm --cached --quiet README.md
+
+# Fix: write UTF-8 (or create the file in VS Code, which uses UTF-8 without a byte-order mark)
+PS> Set-Content -Path README.md -Value "# Git Practice" -Encoding utf8
+
+PS> git add README.md
+
+PS> git diff --cached --stat
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+PS> git commit -m "Add README"
+[main (root-commit) 3ef678d] Add README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+
+PS> git log --oneline
+3ef678d Add README
+
+PS> git remote add origin https://github.com/alexrivera-cs/git-practice.git
+
+PS> git push -u origin main
+To https://github.com/alexrivera-cs/git-practice.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+PS> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+

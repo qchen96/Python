@@ -1,0 +1,136 @@
+# Lab 2 test run (windows)
+
+$ mkdir git-practice && cd git-practice
+
+$ git init
+Initialized empty Git repository in C:/Users/alex/github-student-v1/git-practice/.git/
+
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+$ printf '# Git Practice\n\nMy first Git repository, made while learning Git and GitHub.\n' > README.md
+
+$ printf 'print("Hello, Git!")\n' > hello.py
+
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+	hello.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git add README.md hello.py
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'hello.py', LF will be replaced by CRLF the next time Git touches it
+
+$ git status --short
+A  README.md
+A  hello.py
+
+$ git commit -m "Add README and hello.py"
+[main (root-commit) 38fc1a3] Add README and hello.py
+ 2 files changed, 4 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 hello.py
+
+$ printf '__pycache__/\n.venv/\n.env\n*.log\n' > .gitignore
+
+$ echo "test run" > run.log
+
+$ git status --short
+?? .gitignore
+
+$ git add .gitignore
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+
+$ git commit -m "Ignore caches, virtual environments, secrets and logs"
+[main c203503] Ignore caches, virtual environments, secrets and logs
+ 1 file changed, 4 insertions(+)
+ create mode 100644 .gitignore
+
+$ printf 'print("Hello, GitHub!")\n' > hello.py
+
+$ git diff
+warning: in the working copy of 'hello.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/hello.py b/hello.py
+index 5d97bdd..e4cfd70 100644
+--- a/hello.py
++++ b/hello.py
+@@ -1 +1 @@
+-print("Hello, Git!")
++print("Hello, GitHub!")
+
+$ git commit -am "Greet GitHub by name"
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'hello.py', LF will be replaced by CRLF the next time Git touches it
+[main f09eac1] Greet GitHub by name
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline
+f09eac1 Greet GitHub by name
+c203503 Ignore caches, virtual environments, secrets and logs
+38fc1a3 Add README and hello.py
+
+$ echo "oops" >> README.md
+
+$ git status --short
+ M README.md
+
+$ git restore README.md
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+$ git remote add origin https://github.com/alexrivera-cs/git-practice.git
+
+$ git remote -v
+origin	https://github.com/alexrivera-cs/git-practice.git (fetch)
+origin	https://github.com/alexrivera-cs/git-practice.git (push)
+
+$ git push -u origin main
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (7/7), done.
+Writing objects: 100% (10/10), 944 bytes | 944.00 KiB/s, done.
+Total 10 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/alexrivera-cs/git-practice.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git pull
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+From https://github.com/alexrivera-cs/git-practice
+   f09eac1..7292072  main       -> origin/main
+Updating f09eac1..7292072
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+$ git log --oneline
+7292072 Update README.md
+f09eac1 Greet GitHub by name
+c203503 Ignore caches, virtual environments, secrets and logs
+38fc1a3 Add README and hello.py
+
+$ cat README.md
+# Git Practice
+
+My first Git repository, made while learning Git and GitHub.
+
+Written in Python, with Git and VS Code.
+

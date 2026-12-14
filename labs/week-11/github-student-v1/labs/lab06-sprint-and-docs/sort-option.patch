@@ -1,0 +1,81 @@
+diff --git a/test_weather_stats.py b/test_weather_stats.py
+index 14f0913..1ff82cf 100644
+--- a/test_weather_stats.py
++++ b/test_weather_stats.py
+@@ -4,7 +4,7 @@
+ """
+ import unittest
+ 
+-from weather_stats import report_html, summarise, table
++from weather_stats import report_html, sort_stats, summarise, table
+ 
+ ROWS = [
+     {"date": "2025-01-01", "city": "Testville", "t_min": -2.0, "t_max": 4.0, "rain_mm": 0.0},
+@@ -35,5 +35,12 @@ class OutputTest(unittest.TestCase):
+         self.assertIn("A&lt;B", report_html(stats))      # city names are escaped in the HTML
+ 
+ 
++class SortTest(unittest.TestCase):
++    def test_sort_by_rain_puts_the_wettest_city_first(self):
++        dry = [dict(r, rain_mm=0.0) for r in ROWS]
++        stats = {"Dryville": summarise(dry), "Testville": summarise(ROWS)}
++        self.assertEqual(list(sort_stats(stats, "rain")), ["Testville", "Dryville"])
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/weather_stats.py b/weather_stats.py
+index 68359d1..27345fb 100644
+--- a/weather_stats.py
++++ b/weather_stats.py
+@@ -2,6 +2,7 @@
+ 
+     python weather_stats.py                 all cities
+     python weather_stats.py London Mumbai   only these cities
++    python weather_stats.py --sort rain     wettest city first (also: mean, hottest, coldest, rainy)
+ 
+ Reads data/daily_weather.csv (made by get_data.py). Writes output/report.html and output/summary.json:
+ generated files, which are never committed (anyone can regenerate them by running this script).
+@@ -17,6 +18,8 @@ from pathlib import Path
+ HERE = Path(__file__).resolve().parent
+ DATA = HERE / "data" / "daily_weather.csv"
+ OUTPUT = HERE / "output"
++SORT_KEYS = {"mean": "mean_c", "hottest": "hottest_c", "coldest": "coldest_c",
++             "rainy": "rainy_days", "rain": "rain_total_mm"}
+ 
+ 
+ def load(path=DATA):
+@@ -45,6 +48,11 @@ def summarise(rows):
+     }
+ 
+ 
++def sort_stats(stats, key):
++    """The same statistics, largest value of SORT_KEYS[key] first."""
++    return dict(sorted(stats.items(), key=lambda item: item[1][SORT_KEYS[key]], reverse=True))
++
++
+ def table(stats):
+     lines = [f"{'City':<10} {'Mean':>6} {'Hottest':>8} {'Coldest':>8} {'Rainy days':>11} {'Rain':>8}"]
+     for city, s in stats.items():
+@@ -73,12 +81,21 @@ td:first-child,th:first-child{{text-align:left}}</style></head>
+ def main(argv):
+     if not DATA.exists():
+         sys.exit("No data yet: run  python get_data.py  first.")
++    sort_key = None
++    if "--sort" in argv:
++        i = argv.index("--sort")
++        if i + 1 >= len(argv) or argv[i + 1] not in SORT_KEYS:
++            sys.exit(f"--sort needs one of: {', '.join(SORT_KEYS)}")
++        sort_key = argv[i + 1]
++        argv = argv[:i] + argv[i + 2:]
+     data = load()
+     cities = argv or sorted(data)
+     unknown = [c for c in cities if c not in data]
+     if unknown:
+         sys.exit(f"Unknown city: {', '.join(unknown)}. Known: {', '.join(sorted(data))}")
+     stats = {c: summarise(data[c]) for c in cities}
++    if sort_key:
++        stats = sort_stats(stats, sort_key)
+     print(table(stats))
+     OUTPUT.mkdir(exist_ok=True)
+     (OUTPUT / "summary.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
